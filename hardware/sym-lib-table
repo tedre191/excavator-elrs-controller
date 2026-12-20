@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "excavator") (type "KiCad") (uri "${KIPRJMOD}/lib/excavator.kicad_sym") (options "") (descr "Project parts"))
+)

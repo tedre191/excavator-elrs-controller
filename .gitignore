@@ -1,0 +1,30 @@
+# KiCad: backups, locks, caches and per-user settings
+*.bak
+*.bck
+*-bak
+*-backups/
+~*.lck
+*.lck
+_autosave-*
+fp-info-cache
+*.kicad_prl
+hardware/.history/
+
+# Firmware build output
+firmware/build/
+*.o
+*.d
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and tools
+.claude/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store

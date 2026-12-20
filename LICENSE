@@ -1,0 +1,13 @@
+This project uses two licenses:
+
+- Hardware: everything in hardware/, mechanical/, manufacturing/, bom/ and docs/
+  is licensed under the CERN Open Hardware Licence Version 2 - Permissive
+  (SPDX: CERN-OHL-P-2.0). Full text: LICENSES/CERN-OHL-P-2.0.txt
+
+- Firmware: everything in firmware/, except firmware/lib/, is licensed under the
+  MIT License (SPDX: MIT). Full text: LICENSES/MIT.txt
+
+- firmware/lib/ holds unchanged files from Arm (CMSIS) and STMicroelectronics
+  (cmsis-device-g4). They keep their own licenses, included next to them.
+
+Copyright (c) 2026 André Thériault

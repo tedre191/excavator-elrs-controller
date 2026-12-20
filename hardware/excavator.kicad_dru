@@ -1,0 +1,28 @@
+(version 1)
+
+# Inner layer 1 is the unbroken ground plane
+(rule "No tracks on the ground plane"
+	(layer "In1.Cu")
+	(constraint disallow track))
+
+# Motor driver heat pads: solid copper, no thermal relief
+(rule "Driver heat pads solid"
+	(condition "A.Type == 'Pad' && A.Pad_Number == '17' && A.memberOfFootprint('U?01')")
+	(constraint zone_connection solid))
+
+# Battery path: solid on the MOSFET and shunt, wide spokes on the plug and fuse so they can be soldered
+(rule "Battery path solid"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('Q1') || A.memberOfFootprint('Q2') || A.memberOfFootprint('R2'))")
+	(constraint zone_connection solid))
+(rule "Battery path wide spokes"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('F1') || A.memberOfFootprint('C1'))")
+	(constraint thermal_spoke_width (opt 1.5mm)))
+
+(rule "Second bulk capacitor spokes"
+	(condition "A.Type == 'Pad' && A.memberOfFootprint('C27')")
+	(constraint thermal_spoke_width (opt 0.9mm)))
+
+# Fine-pitch ground pins have room for only one spoke; they carry little current
+(rule "One spoke is enough on fine-pitch pins"
+	(condition "A.Type == 'Pad' && (A.memberOfFootprint('U1') || A.memberOfFootprint('U4') || A.memberOfFootprint('J2'))")
+	(constraint min_resolved_spokes 1))

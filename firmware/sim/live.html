@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excavator simulator</title>
+<style>
+  :root { --ink:#22262b; --dim:#68707a; --line:#d5d9de; --card:#fff; --page:#eceef1; --yellow:#e9b02f; --dark:#3c434b; --go:#2b7a4b; --bad:#b3352b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:16px; background:var(--page); color:var(--ink); font:15px/1.4 "Segoe UI",system-ui,sans-serif; }
+  header { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:baseline; margin-bottom:12px; }
+  h1 { font-size:20px; margin:0; }
+  h2 { font-size:15px; margin:0 0 10px; }
+  .dim { color:var(--dim); }
+  main { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr); gap:14px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px; }
+  svg { display:block; width:100%; height:auto; }
+  .status { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-top:12px; }
+  .status div { border-top:1px solid var(--line); padding-top:6px; }
+  .status b { display:block; font-size:16px; font-variant-numeric:tabular-nums; }
+  #lamp { display:inline-block; width:14px; height:14px; border-radius:50%; border:1px solid #8885; margin-right:6px; vertical-align:-2px; }
+  .motor { display:grid; grid-template-columns:86px minmax(0,1fr) 110px 58px; gap:8px; align-items:center; margin:7px 0; }
+  .bar { position:relative; height:14px; background:#e6e9ed; border-radius:3px; }
+  .bar i { position:absolute; top:0; bottom:0; background:var(--go); border-radius:3px; }
+  .bar::after { content:""; position:absolute; left:50%; top:-2px; bottom:-2px; width:1px; background:var(--dim); }
+  .motor input[type=range] { width:100%; margin:0; accent-color:var(--yellow); }
+  .heads { font-size:13px; color:var(--dim); }
+  label { cursor:pointer; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; align-items:center; }
+  button { font:inherit; padding:7px 12px; border:1px solid var(--dark); border-radius:6px; background:#fff; color:var(--ink); cursor:pointer; }
+  button:hover { background:#f3f4f6; }
+  button:focus-visible, input:focus-visible { outline:2px solid #2767c4; outline-offset:2px; }
+  button.on { background:var(--dark); color:#fff; }
+  #radio { border-color:var(--go); } #radio.on { background:var(--go); }
+  #note { min-height:22px; font-weight:600; }
+  #problems { color:var(--bad); }
+  @media (max-width:900px) { main { grid-template-columns:minmax(0,1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Excavator simulator</h1>
+  <span class="dim">Running the real excavator.bin. <span id="clock"></span></span>
+</header>
+<main>
+  <section>
+    <svg viewBox="0 0 720 380" role="img" aria-label="Excavator moving as the firmware drives it">
+      <rect width="720" height="320" fill="#f6f7f9"/><rect y="320" width="720" height="60" fill="#cfc6b6"/>
+      <g id="beam" opacity="0"><polygon points="262,150 720,60 720,320 420,320" fill="#ffe89a" opacity=".55"/></g>
+      <g id="track">
+        <rect x="70" y="270" width="230" height="50" rx="25" fill="var(--dark)"/>
+        <rect id="tread" x="76" y="276" width="218" height="38" rx="19" fill="none" stroke="#8b939c" stroke-width="7" stroke-dasharray="9 8"/>
+        <circle cx="96" cy="295" r="12" fill="#9aa2ab"/><circle cx="274" cy="295" r="12" fill="#9aa2ab"/>
+      </g>
+      <g id="arm">
+        <g id="boom"><path d="M0 -11 L80 -26 L170 -9 L170 9 L80 2 L0 11Z" fill="var(--yellow)" stroke="#8a6612" stroke-width="2"/>
+          <g transform="translate(168 0)"><g id="stick"><path d="M-22 -10 L0 -13 L120 -7 L120 7 L0 13 L-22 10Z" fill="var(--yellow)" stroke="#8a6612" stroke-width="2"/>
+            <g id="thumb" ><path d="M70 10 l0 10 l44 32" fill="none" stroke="var(--dark)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>
+            <g transform="translate(118 0)"><g id="bucket"><path d="M0 -8 L14 -14 Q58 0 46 42 L34 46 L-2 12Z" fill="var(--dark)"/><path d="M34 46 l2 12 M44 43 l5 11" stroke="var(--dark)" stroke-width="5"/>
+              <circle id="pin" cx="6" cy="-2" r="6" fill="#fff" stroke="var(--dark)" stroke-width="3"/></g></g>
+          </g></g></g>
+      </g>
+      <g><path d="M78 262 V190 L110 168 H168 V112 H232 L256 168 V262Z" fill="var(--yellow)" stroke="#8a6612" stroke-width="2"/>
+        <path d="M178 122 H226 L244 168 H178Z" fill="#b9d3e6" stroke="#8a6612"/><rect x="150" y="262" width="70" height="10" fill="#777f88"/></g>
+      <g transform="translate(600 70)"><circle r="54" fill="#fff" stroke="var(--line)"/>
+        <g id="heading"><rect x="-27" y="-30" width="11" height="60" rx="3" fill="var(--dark)"/><rect x="16" y="-30" width="11" height="60" rx="3" fill="var(--dark)"/>
+          <g id="swing"><rect x="-16" y="-14" width="32" height="38" rx="4" fill="var(--yellow)" stroke="#8a6612"/><rect x="-4" y="-48" width="8" height="36" fill="var(--yellow)" stroke="#8a6612"/></g></g>
+        <text y="72" text-anchor="middle" font-size="13" fill="#68707a">From above</text></g>
+    </svg>
+    <p id="note"></p>
+    <div class="status">
+      <div><span class="dim">Status LED</span><b><span id="lamp"></span><span id="ledname"></span></b></div>
+      <div><span class="dim">Motor drivers</span><b id="awake"></b></div>
+      <div><span class="dim">Buzzer</span><b id="buzzer"></b></div>
+      <div><span class="dim">Coupler servo</span><b id="servo"></b></div>
+      <div><span class="dim">Shown on the radio</span><b id="telemetry"></b></div>
+      <div><span class="dim">Restarts</span><b id="restarts"></b></div>
+    </div>
+    <p id="problems"></p>
+  </section>
+
+  <section>
+    <h2>Radio</h2>
+    <div class="row"><button id="radio">Radio on</button><button id="centre">Centre all sticks</button><button id="usb">Use my radio over USB</button></div>
+    <div class="motor heads"><span>Motor</span><span>Stick</span><span>Motor output</span><span>Jam</span></div>
+    <div id="motors"></div>
+    <div class="row"><label>Coupler <input type="checkbox" id="coupler"></label><label>Work lights <input type="checkbox" id="lights"></label>
+      <label>Sticks spring back <input type="checkbox" id="spring" checked></label></div>
+    <h2 style="margin-top:18px">Things that go wrong</h2>
+    <div class="row"><label style="flex:1">Battery <b id="volts"></b><input type="range" id="battery" min="9" max="12.6" step="0.1" value="11.8" style="width:100%"></label></div>
+    <div class="row"><button id="fault">Driver fault</button><button id="sensor_dead">Battery sensor dead</button></div>
+    <div class="row"><button data-action="freeze">Freeze the program</button><button data-action="crash">Crash the program</button><button data-action="power_cycle">Power off and on</button></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const NAMES = ["Bucket", "Stick", "Thumb", "Boom", "Swing", "Right track", "Left track"];
+const CHANNEL = [0, 1, 2, 3, 5, 6, 7];                 // CH1 is 0; CH5 is the coupler
+const controls = { sticks: Array(9).fill(0), radio: false, jam: Array(7).fill(false), battery_v: 11.8, sensor_dead: false, fault: false };
+const pose = { boom: 45, stick: 85, bucket: 30, thumb: 0, swing: 0, heading: 0, tread: 0, pin: 0 };
+let state = null, usb = false, pending = null;
+
+NAMES.forEach((name, i) => {
+  const row = document.createElement("div");
+  row.className = "motor";
+  row.innerHTML = `<span>${name}</span><input type="range" min="-100" max="100" value="0" aria-label="${name} stick"><div class="bar"><i></i></div><label><input type="checkbox" aria-label="Jam ${name}"> <span class="ma"></span></label>`;
+  const [slider, jam] = row.querySelectorAll("input");
+  slider.oninput = () => controls.sticks[CHANNEL[i]] = +slider.value;
+  slider.onchange = () => { if ($("spring").checked) { slider.value = 0; controls.sticks[CHANNEL[i]] = 0; } };
+  slider.ondblclick = () => { slider.value = 0; controls.sticks[CHANNEL[i]] = 0; };
+  jam.onchange = () => controls.jam[i] = jam.checked;
+  $("motors").append(row);
+});
+const sliders = [...document.querySelectorAll("#motors input[type=range]")];
+
+for (const key of ["radio", "fault", "sensor_dead"])
+  $(key).onclick = () => { controls[key] = !controls[key]; $(key).classList.toggle("on", controls[key]); };
+$("centre").onclick = () => { sliders.forEach(s => s.value = 0); CHANNEL.forEach(c => controls.sticks[c] = 0); };
+$("coupler").onchange = e => controls.sticks[4] = e.target.checked ? 100 : -100;
+controls.sticks[4] = -100;
+$("lights").onchange = e => controls.sticks[8] = e.target.checked ? 100 : -100;
+$("battery").oninput = e => controls.battery_v = +e.target.value;
+document.querySelectorAll("[data-action]").forEach(b => b.onclick = () => pending = b.dataset.action);
+$("usb").onclick = () => { usb = !usb; $("usb").classList.toggle("on", usb); };
+
+function readUsbRadio() {                               // EdgeTX in joystick mode: axis 1 is CH1, and so on
+  const pad = usb && [...navigator.getGamepads()].find(p => p);
+  if (!pad) return;
+  pad.axes.slice(0, 8).forEach((v, i) => controls.sticks[i] = Math.round(v * 1000) / 10);
+  CHANNEL.forEach((c, i) => sliders[i].value = controls.sticks[c]);
+}
+
+async function exchange() {
+  readUsbRadio();
+  try {
+    const body = JSON.stringify(pending ? { ...controls, action: pending } : controls);
+    pending = null;
+    const answer = await fetch("/state", { method: "POST", headers: { "Content-Type": "application/json" }, body });
+    state = await answer.json();
+    show();
+  } catch { state = null; $("note").textContent = "The simulator has stopped. Start it again with: sh sim/live.sh"; }
+  setTimeout(exchange, 40);
+}
+
+const LED = { "": ["Off", "#ddd"], R: ["Red", "#e2382c"], G: ["Green", "#27b35a"], B: ["Blue", "#2f74e8"], RG: ["Yellow", "#f0c419"], RB: ["Purple", "#a63bd1"] };
+
+function explain(s) {
+  if (s.led === "R") return "Driver fault: everything stops, then tries again after a second.";
+  if (s.led === "RB") return "A motor jammed and was stopped. Reverse it, or centre its stick.";
+  if (!s.awake && !controls.radio) return s.time_s < 1 ? "" : "No radio signal: motors off, drivers asleep.";
+  if (!s.awake && ["RG", ""].includes(s.led)) return "Battery empty: motors stay off until the next power-up.";
+  const blocked = s.motors.findIndex((m, i) => s.awake && m.speed === 0 && Math.abs(controls.sticks[CHANNEL[i]]) > 15);
+  if (blocked >= 0) return NAMES[blocked] + " waits for its stick to be centred first.";
+  if (s.led === "RG") return controls.sensor_dead ? "Battery sensor is not answering: still drives, but without a battery cutoff." : "Battery low. The warning stays until the next power-up.";
+  return s.awake ? "Ready." : "";
+}
+
+function show() {
+  const s = state;
+  if (!s.motors) return;
+  $("clock").textContent = `${s.time_s.toFixed(1)} s since power-up, ${Math.round(s.speed_factor * 100)} % of real speed`;
+  document.querySelectorAll("#motors .motor").forEach((row, i) => {
+    const v = s.motors[i].speed * 50, bar = row.querySelector("i");
+    bar.style.left = (v < 0 ? 50 + v : 50) + "%";
+    bar.style.width = Math.abs(v) + "%";
+    row.querySelector(".ma").textContent = s.motors[i].ma ? (s.motors[i].ma / 1000).toFixed(1) + " A" : "";
+  });
+  const [name, color] = LED[s.led] || [s.led, "#ddd"];
+  $("lamp").style.background = color;
+  $("ledname").textContent = name;
+  $("awake").textContent = s.awake ? "Awake" : "Asleep";
+  $("buzzer").textContent = s.buzzer ? "Beep" : "Quiet";
+  $("servo").textContent = s.servo_us ? Math.round(s.servo_us) + " \u00b5s" : "No signal";
+  $("telemetry").textContent = s.telemetry ? `${s.telemetry[0].toFixed(1)} V, ${s.telemetry[1].toFixed(1)} A, ${s.telemetry[3]} %` : "Nothing";
+  $("restarts").textContent = s.restarts;
+  $("volts").textContent = controls.battery_v.toFixed(1) + " V";
+  $("beam").setAttribute("opacity", s.lights ? 1 : 0);
+  $("pin").setAttribute("fill", s.servo_us > 1500 ? "#e2382c" : "#fff");
+  $("note").textContent = explain(s);
+  $("problems").textContent = s.problems.join(". ");
+}
+
+const limit = (v, low, high) => Math.max(low, Math.min(high, v));
+let before = performance.now();
+
+function draw(now) {                                    // the arm's real speed is not known: this is just a sketch
+  const dt = Math.min(now - before, 100) / 1000;
+  before = now;
+  if (state && state.motors) {
+    const [bucket, stick, thumb, boom, swing, right, left] = state.motors.map(m => m.speed);
+    const f = dt * state.speed_factor;
+    pose.boom = limit(pose.boom + boom * 22 * f, 8, 62);
+    pose.stick = limit(pose.stick - stick * 32 * f, 35, 125);
+    pose.bucket = limit(pose.bucket + bucket * 55 * f, -30, 100);
+    pose.thumb = limit(pose.thumb + thumb * 45 * f, -30, 45);
+    pose.swing += swing * 50 * f;
+    pose.heading += (left - right) * 25 * f;
+    pose.tread -= (left + right) * 45 * f;
+  }
+  $("arm").setAttribute("transform", "translate(250 215)");
+  $("boom").setAttribute("transform", `rotate(${-pose.boom})`);
+  $("stick").setAttribute("transform", `rotate(${pose.stick})`);
+  $("bucket").setAttribute("transform", `rotate(${pose.bucket})`);
+  $("thumb").setAttribute("transform", `rotate(${-pose.thumb} 70 10)`);
+  $("swing").setAttribute("transform", `rotate(${pose.swing})`);
+  $("heading").setAttribute("transform", `rotate(${pose.heading})`);
+  $("tread").setAttribute("stroke-dashoffset", pose.tread);
+  requestAnimationFrame(draw);
+}
+exchange();
+requestAnimationFrame(draw);
+</script>
+</body>
+</html>

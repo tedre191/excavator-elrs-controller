@@ -1,0 +1,91 @@
+# ELRS motor controller for a 3D-printed excavator
+
+A single board that drives a 3D-printed RC excavator (ProofBoots design) from an ExpressLRS receiver:
+seven brushed motors with forward and reverse, a coupler servo, battery telemetry back to the radio,
+status lights and work lights. It replaces the separate ESCs and 8-channel receiver in the original build.
+
+![Board render](docs/board-3d.png)
+
+> **Status:** designed, reviewed and ready to order, but **no board has been built yet** and the firmware has
+> only run on a simulated chip. Build the first one slowly (see [Bring-up](#bring-up)).
+
+## Features
+
+- **7 brushed DC motors**, TI DRV8876 drivers, about 3 A current limit each, per-motor current sensing and
+  jam cut-off (bucket, stick, thumb, boom, swing, right track, left track)
+- **Boom** runs two actuators from one channel (two plugs on driver 4)
+- **Coupler servo**, 5 V
+- **ExpressLRS / CRSF** receiver on a JST XH plug (pin order and holder made for a RadioMaster XR2 Nano)
+- **Battery telemetry** over CRSF: voltage, current, mAh used, percent left (INA219 + 2 mOhm shunt)
+- **3S LiPo** in through an upright XT60, 10 A blade fuse, reverse-polarity protection, slide power switch,
+  surge protector
+- **STM32G431RB**, flashed over USB-C (built-in bootloader) or SWD
+- Status LEDs for battery, 5 V and 3.3 V, an RGB status LED, buzzer, work-light output, expansion header
+- 4-layer board, 85.6 x 99.6 mm, shaped to fit the excavator's electronics tray, with a 3D-printed holder
+
+## Repository layout
+
+| Folder | Contents |
+|---|---|
+| [`hardware/`](hardware) | KiCad 10 project: schematic (5 sheets), board, project library (symbols, footprints, 3D models) |
+| [`firmware/`](firmware) | Bare-metal C firmware, unit tests and a chip simulator. See [firmware/README.md](firmware/README.md) |
+| [`mechanical/`](mechanical) | Holder STL and the script that generates it |
+| [`manufacturing/`](manufacturing) | JLCPCB Gerbers (zip), assembly BOM and placement file, Gerber previews |
+| [`bom/`](bom) | LCSC parts order for hand assembly |
+| [`docs/`](docs) | [Design notes](docs/design.md), [final review](docs/review.md), renders and pictures |
+
+## Ordering
+
+1. **Boards:** upload `manufacturing/excavator-gerbers-jlcpcb.zip` to JLCPCB. 4 layers, 1.6 mm, FR-4,
+   lead-free HASL or ENIG. Turn on "Confirm Production file".
+2. **Parts, hand assembly:** upload `bom/lcsc-order-1-board.csv` to LCSC's BOM tool and set the multiplier
+   to the number of boards. It leaves out the JST XH sockets, pin headers, power switch and buttons; add
+   them if you don't have them (codes are in the KiCad part fields).
+3. **Or JLCPCB assembly** of the 130 top-side SMD parts: upload
+   `manufacturing/jlcpcb-assembly/excavator-bom-jlcpcb.csv` and `excavator-cpl.csv`. Rotations are already
+   corrected for JLCPCB's part models. Turn on "Confirm Parts Placement" and check every pin-1 dot sits on
+   the silkscreen triangle. You then only need the through-hole parts from LCSC.
+
+Also needed: M3 x 6 screws, a right-angle XT60 extension, an ELRS receiver, AWG 22 motor leads with
+JST XH plugs, and a 10 nF capacitor across each motor's terminals.
+
+## Firmware
+
+Builds with `arm-none-eabi-gcc` (WSL/Linux): `cd firmware && sh build.sh`. Flash `build/excavator.bin`
+with STM32CubeProgrammer over USB (hold BOOT, tap RESET) or with an ST-LINK on the SWD header.
+Behavior, radio settings and tests are in [firmware/README.md](firmware/README.md).
+
+## Bring-up
+
+1. Inspect for bridges, especially the motor drivers and the STM32.
+2. Motors unplugged. Power through the fuse and check the test points: BATT, 5 V, 3.3 V.
+3. Flash the firmware. The RGB LED blinks blue while waiting for the receiver.
+4. Connect the receiver, bind, check telemetry on the radio.
+5. Connect one motor, check direction and the jam cut-off, then the rest.
+
+## Regenerating outputs
+
+From `hardware/`, with KiCad 10's `kicad-cli`:
+
+```sh
+kicad-cli sch erc --severity-all excavator.kicad_sch
+kicad-cli pcb drc --schematic-parity --severity-all excavator.kicad_pcb
+kicad-cli pcb export gerbers -o ../manufacturing/gerbers/ -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts" --subtract-soldermask --no-x2 --check-zones excavator.kicad_pcb
+kicad-cli pcb export drill -o ../manufacturing/gerbers/ --format excellon --excellon-units mm --excellon-zeros-format decimal --excellon-oval-format alternate --excellon-separate-th excavator.kicad_pcb
+```
+
+A fresh placement export needs the rotation and offset corrections listed in
+[docs/design.md](docs/design.md) before it goes to JLCPCB.
+
+## Credits
+
+- Excavator model: ProofBoots. This project only replaces its electronics.
+- `firmware/lib/` holds unchanged files from Arm CMSIS and ST's cmsis-device-g4, under their own licenses.
+
+## License
+
+- Hardware (`hardware/`, `mechanical/`, `manufacturing/`, `bom/`, `docs/`): [CERN-OHL-P-2.0](LICENSES/CERN-OHL-P-2.0.txt)
+- Firmware (`firmware/`, except `firmware/lib/`): [MIT](LICENSES/MIT.txt)
+- `firmware/lib/`: Arm's and ST's own licenses, included there
+
+See [LICENSE](LICENSE).

@@ -1,0 +1,44 @@
+# Normalize line endings for text files
+* text=auto
+
+# KiCad and scripts always use LF, so diffs are the same on every OS
+*.kicad_pcb   text eol=lf
+*.kicad_sch   text eol=lf
+*.kicad_pro   text eol=lf
+*.kicad_sym   text eol=lf
+*.kicad_mod   text eol=lf
+*.kicad_dru   text eol=lf
+*-lib-table   text eol=lf
+*.sh          text eol=lf
+*.c           text eol=lf
+*.h           text eol=lf
+*.py          text eol=lf
+*.md          text eol=lf
+
+# Generated manufacturing files: keep as they are, no text diffs
+*.gtl  -text -diff
+*.gbl  -text -diff
+*.g1   -text -diff
+*.g2   -text -diff
+*.gtp  -text -diff
+*.gbp  -text -diff
+*.gto  -text -diff
+*.gbo  -text -diff
+*.gts  -text -diff
+*.gbs  -text -diff
+*.gm1  -text -diff
+*.gbr  -text -diff
+*.gbrjob -text -diff
+*.drl  -text -diff
+
+# Binary files
+*.png  binary
+*.zip  binary
+*.stl  binary
+*.step binary
+*.pdf  binary
+*.ld          text eol=lf
+*.s           text eol=lf
+*.html        text eol=lf
+*.json        text eol=lf
+*.csv         text eol=lf
