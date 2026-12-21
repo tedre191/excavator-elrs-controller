@@ -30,7 +30,7 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 | [`hardware/`](hardware) | KiCad 10 project: schematic (5 sheets), board, project library (symbols, footprints, 3D models) |
 | [`firmware/`](firmware) | Bare-metal C firmware, unit tests and a chip simulator. See [firmware/README.md](firmware/README.md) |
 | [`mechanical/`](mechanical) | Holder STL and the script that generates it |
-| [`manufacturing/`](manufacturing) | JLCPCB Gerbers (zip), assembly BOM and placement file, Gerber previews |
+| [`manufacturing/`](manufacturing) | JLCPCB Gerbers (zip), assembly BOM and placement file, [pictures drawn from the Gerbers](manufacturing/gerber-preview/0-overview.png) |
 | [`bom/`](bom) | LCSC parts order for hand assembly |
 | [`docs/`](docs) | [Design notes](docs/design.md), [final review](docs/review.md), renders and pictures |
 
@@ -73,6 +73,9 @@ kicad-cli pcb drc --schematic-parity --severity-all excavator.kicad_pcb
 kicad-cli pcb export gerbers -o ../manufacturing/gerbers/ -l "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts" --subtract-soldermask --no-x2 --check-zones excavator.kicad_pcb
 kicad-cli pcb export drill -o ../manufacturing/gerbers/ --format excellon --excellon-units mm --excellon-zeros-format decimal --excellon-oval-format alternate --excellon-separate-th excavator.kicad_pcb
 ```
+
+Then zip the 13 Gerber and `.drl` files (not the `-drl_map` and `.gbrjob` files) into
+`manufacturing/excavator-gerbers-jlcpcb.zip`. The loose `manufacturing/gerbers/` folder is not tracked.
 
 A fresh placement export needs the rotation and offset corrections listed in
 [docs/design.md](docs/design.md) before it goes to JLCPCB.

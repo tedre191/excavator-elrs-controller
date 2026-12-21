@@ -152,7 +152,7 @@ higher when hot. At a sustained 2 A the DRV8876 gets close to thermal shutdown.
 
 ## Board outline
 
-![Proposed outline on the holder](board-outline.png)
+![Board outline on the holder](board-outline.png)
 
 Measured from excavator-holder-fitted.stl. Coordinates are the STL's, in mm. The battery box
 stays; the ESC dividers and receiver walls go.
@@ -179,13 +179,9 @@ Also [from above](holder-assembled-top.png) and the [receiver](holder-receiver.p
 
 ## Fit in the excavator
 
-![Shell open](fit-open.png)
-
-![Cut through the shell](fit-section.png)
-
-More: [see-through](fit-xray.png), [from above](fit-top.png). Parts: ProofBoots Body and Lower Body STLs, placed by
-the holder screw holes and the hinge holes. Holder drawn as planned, with 5 mm standoffs. Battery,
-wires, cab, boom and motors are not in the model.
+Measured in a 3D model of the ProofBoots Body and Lower Body STLs, placed by the holder screw holes and
+the hinge holes, with the holder on 5 mm standoffs. Battery, wires, cab, boom and motors were not in the
+model. Measured on an earlier layout with the same outline and the same tall parts.
 
 - Nearest shell wall to the board edge: 2.0 mm, next to USB-C
 - Free height above the XT60: 23 mm, for the mating plug and its wires
@@ -195,7 +191,7 @@ wires, cab, boom and motors are not in the model.
 
 ## Parts placement
 
-![First placement](board-placement.png)
+![Top side](board-top.png)
 
 2026-12-20: all 157 parts on the top side, board routed. Back side: artwork and a wiring card.
 
@@ -224,7 +220,7 @@ wires, cab, boom and motors are not in the model.
 
 ## Layers and routing rules
 
-![Copper layers](board-layers.png)
+![Copper layers, drawn from the Gerbers](../manufacturing/gerber-preview/0-overview.png)
 
 4 layers, 1.6 mm, JLCPCB stackup JLC04161H-7628 (1 oz outer, 0.5 oz inner). Check the stackup
 against the fab's current one before ordering.

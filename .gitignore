@@ -28,3 +28,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Loose Gerber/drill export; the zip in manufacturing/ is what gets shared
+manufacturing/gerbers/
