@@ -123,6 +123,10 @@ KiCad export needs the same corrections. Positions are KiCad's footprint origins
 except Q1, Q2 (TO-252): their origin is 0.85 mm toward the tab from the package centre, so the CPL moves them
 0.85 mm toward the leads (Mid Y -62.05 instead of -61.2). JLCDFM confirmed this on 2026-12-21: placed at
 -61.2, Q2's two leads landed off their pads entirely ("pin without pad").
+
+Silkscreen on the board is trimmed around vias and pads, and all silkscreen is at least 0.16 mm wide. So DRC
+reports 23 "footprint differs from library" warnings (connectors, electrolytics, test points, U2, U4, D4, SW3).
+These are expected. Do not run "Update footprints from library" on those parts, or the trims are lost.
 No basic part fits the rest (checked 2026-12-20): 1.1 k 1 % 0805, 15 V zener, SMBJ15A, inductor, shunt, RGB LED,
 both MOSFETs, and all the chips.
 

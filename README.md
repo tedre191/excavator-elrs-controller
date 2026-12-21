@@ -22,7 +22,8 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
   Footprints fixed after a [JLCDFM](https://jlcdfm.com/) assembly check, where the parts' metal ends missed their pads:
   R2 now uses Vishay's WSL2512 land pattern (the old pads missed the long low-ohm terminations), Q1/Q2 lead pads
   are 0.8 mm longer, and L1, D6 and FB1 have slightly larger pads. Schematic part numbers now match the JLCPCB
-  assembly BOM.
+  assembly BOM. From JLCDFM's board check: the 14 paired power vias are 0.2 mm apart (was 0.1 mm), silkscreen is
+  0.16 mm everywhere (was 0.12 mm), and silkscreen lines stop short of vias and pads.
 - **Rev 0.1** ([release v0.1.0](https://github.com/tedre191/excavator-elrs-controller/releases/tag/v0.1.0)): first
   order. If you build it, check that R2 was fitted: the board gets no power without it. It can be hand-soldered.
 
