@@ -179,9 +179,13 @@ Also [from above](holder-assembled-top.png) and the [receiver](holder-receiver.p
 
 ## Fit in the excavator
 
-Measured in a 3D model of the ProofBoots Body and Lower Body STLs, placed by the holder screw holes and
-the hinge holes, with the holder on 5 mm standoffs. Battery, wires, cab, boom and motors were not in the
-model. Measured on an earlier layout with the same outline and the same tall parts.
+![Shell open](fit-open.png)
+
+![Cut through the shell](fit-section.png)
+
+Also [see-through](fit-xray.png). The ProofBoots Body and Lower Body STLs, placed by the holder screw holes
+and the hinge holes, with the final board, holder, battery, receiver and leads. Cab, boom and motors are not
+in the model. Heights below were measured with 5 mm standoffs.
 
 - Nearest shell wall to the board edge: 2.0 mm, next to USB-C
 - Free height above the XT60: 23 mm, for the mating plug and its wires

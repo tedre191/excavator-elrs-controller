@@ -6,6 +6,11 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 
 ![Board render](docs/board-3d.png)
 
+| In the excavator | Holder with battery and receiver |
+|---|---|
+| ![Board inside the excavator, shell open](docs/fit-open.png) | ![Holder with board, battery and receiver](docs/holder-assembled.png) |
+| ![Cut through the shell](docs/fit-section.png) | ![See-through shell](docs/fit-xray.png) |
+
 > **Status:** designed, reviewed and ready to order, but **no board has been built yet** and the firmware has
 > only run on a simulated chip. Build the first one slowly (see [Bring-up](#bring-up)).
 
