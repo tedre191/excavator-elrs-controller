@@ -44,7 +44,8 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 3. **Or JLCPCB assembly** of the 130 top-side SMD parts: upload
    `manufacturing/jlcpcb-assembly/excavator-bom-jlcpcb.csv` and `excavator-cpl.csv`. Rotations are already
    corrected for JLCPCB's part models. Turn on "Confirm Parts Placement" and check every pin-1 dot sits on
-   the silkscreen triangle. You then only need the through-hole parts from LCSC.
+   the silkscreen triangle. You then only need the through-hole parts from LCSC:
+   `bom/lcsc-order-through-hole-1-board.csv` (same multiplier trick).
 
 Also needed: M3 x 6 screws, a right-angle XT60 extension, an ELRS receiver, AWG 22 motor leads with
 JST XH plugs, and a 10 nF capacitor across each motor's terminals.
