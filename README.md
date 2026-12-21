@@ -1,6 +1,6 @@
 # ELRS motor controller for a 3D-printed excavator
 
-A single board that drives a 3D-printed RC excavator (ProofBoots design) from an ExpressLRS receiver:
+A single board that drives a 3D-printed RC excavator ([ProfessorBoots](https://professorboots.com) design) from an ExpressLRS receiver:
 seven brushed motors with forward and reverse, a coupler servo, battery telemetry back to the radio,
 status lights and work lights. It replaces the separate ESCs and 8-channel receiver in the original build.
 
@@ -88,7 +88,9 @@ A fresh placement export needs the rotation and offset corrections listed in
 
 ## Credits
 
-- Excavator model: ProofBoots. This project only replaces its electronics.
+- Excavator: the 3D Printed RC Excavator by [ProfessorBoots](https://professorboots.com) ([original code on GitHub](https://github.com/ProfBoots/Mini_Excavator)).
+  This project only replaces its electronics; the excavator's own files are not included here.
+  Get them, and the build guide, from ProfessorBoots.
 - `firmware/lib/` holds unchanged files from Arm CMSIS and ST's cmsis-device-g4, under their own licenses.
 
 ## License

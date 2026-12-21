@@ -17,7 +17,7 @@ checked against ST datasheet DS12589 rev 6. Firmware is written and is tested on
 
 ## Channel map
 
-The board controls a ProofBoots 3D printed excavator. Channels come from the EdgeTX
+The board controls a [ProfessorBoots](https://professorboots.com) 3D printed excavator. Channels come from the EdgeTX
 "Excavator" model (model00.yml).
 
 | RC channel | Function | Output | Signals |
@@ -183,7 +183,7 @@ Also [from above](holder-assembled-top.png) and the [receiver](holder-receiver.p
 
 ![Cut through the shell](fit-section.png)
 
-Also [see-through](fit-xray.png). The ProofBoots Body and Lower Body STLs, placed by the holder screw holes
+Also [see-through](fit-xray.png). The ProfessorBoots Body and Lower Body STLs, placed by the holder screw holes
 and the hinge holes, with the final board, holder, battery, receiver and leads. Cab, boom and motors are not
 in the model. Heights below were measured with 5 mm standoffs.
 
