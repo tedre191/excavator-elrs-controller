@@ -113,15 +113,16 @@ file; KiCad's own BOM export gives the same 47 lines. The 10 A fuse that goes in
 so it is only in the order file.
 
 JLCPCB assembly files (optional, top side, 130 SMD parts): manufacturing/jlcpcb-assembly/excavator-cpl.csv and
-excavator-bom-jlcpcb.csv. The assembly BOM uses five JLCPCB basic parts to avoid extended-part fees, so it
-differs from the KiCad fields and the LCSC order there: 100 nF C49678 (instead of C1711), 22 uF 25 V C12891
-(instead of C5672), ferrite C1017 (instead of C21519), 10 uF 50 V 1206 C13585 (instead of C9807) and
-1 uF 50 V 0805 C28323 (instead of C116352). LCSC itself does not stock C49678 or C1017.
+excavator-bom-jlcpcb.csv. The assembly BOM uses five JLCPCB basic parts to avoid extended-part fees: 100 nF
+C49678, 22 uF 25 V C12891, ferrite C1017 (Sunlord GZ2012D601TF), 10 uF 50 V 1206 C13585 and 1 uF 50 V 0805
+C28323. Since rev 0.2 the schematic and board fields carry these same parts. LCSC itself does not stock C49678
+or C1017, so the hand-build LCSC order keeps same-size equivalents: C1711, C5672, C21519, C9807, C116352.
 The CPL rotations are corrected for JLCPCB's part models (checked against their placement preview on
 2026-12-20, full render rechecked part by part): Q3, Q4, U3 +180 degrees; U1, U2, U4, U5 and U101-U701 -90 degrees from KiCad's export. A fresh
 KiCad export needs the same corrections. Positions are KiCad's footprint origins, all on the package centres
 except Q1, Q2 (TO-252): their origin is 0.85 mm toward the tab from the package centre, so the CPL moves them
-0.85 mm toward the leads (Mid Y -62.05 instead of -61.2).
+0.85 mm toward the leads (Mid Y -62.05 instead of -61.2). JLCDFM confirmed this on 2026-12-21: placed at
+-61.2, Q2's two leads landed off their pads entirely ("pin without pad").
 No basic part fits the rest (checked 2026-12-20): 1.1 k 1 % 0805, 15 V zener, SMBJ15A, inductor, shunt, RGB LED,
 both MOSFETs, and all the chips.
 

@@ -19,6 +19,10 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 - **Rev 0.2** (the files in this repo, not yet built): R2, the 2 mΩ current shunt, moved 0.8 mm right and 1.0 mm up. That gives it
   2.2 mm to Q2 and 2.5 mm to R3/R4 (was 1.4 / 1.5 mm). JLCPCB's assembly check flagged R2 on rev 0.1 for "insufficient
   spacing between components" and left it off. No circuit change.
+  Footprints fixed after a [JLCDFM](https://jlcdfm.com/) assembly check, where the parts' metal ends missed their pads:
+  R2 now uses Vishay's WSL2512 land pattern (the old pads missed the long low-ohm terminations), Q1/Q2 lead pads
+  are 0.8 mm longer, and L1, D6 and FB1 have slightly larger pads. Schematic part numbers now match the JLCPCB
+  assembly BOM.
 - **Rev 0.1** ([release v0.1.0](https://github.com/tedre191/excavator-elrs-controller/releases/tag/v0.1.0)): first
   order. If you build it, check that R2 was fitted: the board gets no power without it. It can be hand-soldered.
 
