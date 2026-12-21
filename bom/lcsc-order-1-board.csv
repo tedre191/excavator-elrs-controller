@@ -39,3 +39,15 @@ C156285,1,AP2127K-3.3TRG1,DIODES,3.3 V regulator,SOT-23-5,U3,1,0.1053
 C431633,1,STM32G431RBT6,ST,Microcontroller,LQFP-64(10x10),U4,1,4.0095
 C7519,1,USBLC6-2SC6,ST,USB ESD protection,SOT-23-6L,U5,1,0.1628
 C575551,7,DRV8876PWPR,TI,Motor driver,HTSSOP-16-EP,U101 U201 U301 U401 U501 U601 U701,7,0.7361
+C158012,8,B2B-XH-A(LF)(SN),JST,"JST XH 2-pin socket, motors","Through Hole,P=2.5mm",J101 J201 J301 J401 J402 J501 J601 J701,8,0.0376
+C144394,1,B3B-XH-A(LF)(SN),JST,"JST XH 3-pin socket, lights","Through Hole,P=2.5mm",J6,1,0.0484
+C144395,1,B4B-XH-A(LF)(SN),JST,"JST XH 4-pin socket, receiver","Through Hole,P=2.5mm",J4,1,0.0505
+C32713269,1,HX PZ2.54-1x3P ZZ,hanxia,"Pin header 1x3, 2.54 mm, coupler servo","Through Hole,P=2.54mm",J5,1,0.0257
+C32713271,1,HX PZ2.54-1x5P ZZ,hanxia,"Pin header 1x5, 2.54 mm, SWD","Through Hole,P=2.54mm",J3,1,0.0393
+C32713272,1,HX PZ2.54-1x6P ZZ,hanxia,"Pin header 1x6, 2.54 mm, expansion","Through Hole,P=2.54mm",J7,1,0.0467
+C722171,2,B3F-1020,OMRON,"Push button 6x6 mm, RESET and BOOT","Through Hole-4P,6x6mm",SW1 SW2,2,0.1597
+C22355741,1,SS-12D00-G3,SOFNG,"Slide switch SPDT, power","Through Hole-3P,8.8x3.9mm",SW3,1,0.0478
+C144401,8,XHP-2,JST,"JST XH 2-pin housing, cable side (motors)",Housing,cable: J101-J701,8,0.0224
+C144402,1,XHP-3,JST,"JST XH 3-pin housing, cable side (lights)",Housing,cable: J6,1,0.0263
+C144403,1,XHP-4,JST,"JST XH 4-pin housing, cable side (receiver)",Housing,cable: J4,1,0.024
+C140573,23,SXH-001T-P0.6,JST,"JST XH crimp terminal, 22-28 AWG, cable side",Crimp,cable: all XH plugs,23,0.0116

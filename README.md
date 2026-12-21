@@ -57,8 +57,8 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 1. **Boards:** upload `manufacturing/excavator-gerbers-jlcpcb.zip` to JLCPCB. 4 layers, 1.6 mm, FR-4,
    lead-free HASL or ENIG. Turn on "Confirm Production file".
 2. **Parts, hand assembly:** upload `bom/lcsc-order-1-board.csv` to LCSC's BOM tool and set the multiplier
-   to the number of boards. It leaves out the JST XH sockets, pin headers, power switch and buttons; add
-   them if you don't have them (codes are in the KiCad part fields).
+   to the number of boards. It has every part on the board, plus the cable side of the JST XH plugs
+   (housings and crimp terminals; you need an XH crimp tool). Remove lines for anything you already have.
 3. **Or JLCPCB assembly** of the 130 top-side SMD parts: upload
    `manufacturing/jlcpcb-assembly/excavator-bom-jlcpcb.csv` and `excavator-cpl.csv`. Rotations are already
    corrected for JLCPCB's part models. Turn on "Confirm Parts Placement" and check every pin-1 dot sits on

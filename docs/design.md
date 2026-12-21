@@ -101,15 +101,16 @@ All parts picked on 2026-12-20; the full list with codes is in bom/lcsc-order-1-
 one board (upload it on LCSC's BOM tool and set the multiplier to the number of boards). It is generated from the board, so every part is covered. Also added then: SW1, SW2 Omron
 B3F-1020 (C722171, joined legs match the footprint), 10 A fuse Littelfuse 0297010.WXNV (C151094), 10 nF C1710,
 22 nF C1729, UNI-ROYAL 0805 resistors, KENTO KT-0805G green LEDs (C2297), hanxia pin headers.
-Left out of the order because they are already on hand: JST XH sockets (J4, J6, J101-J701), pin headers
-(J3, J5, J7), power switch SW3 and buttons SW1, SW2. The 10 nF capacitors for the motor terminals are in
-bom/lcsc-optional-motor-caps.csv.
-Parts on hand must match the footprints: JST XH top-entry (B2B/B3B/B4B-XH-A, 2.5 mm pitch), 2.54 mm headers,
+Since v0.2.0 the order lists (full and through-hole) also have the JST XH sockets (J4, J6, J101-J701), pin
+headers (J3, J5, J7), power switch SW3 and buttons SW1, SW2, plus the cable side of the XH plugs: XHP-2 x8
+(C144401), XHP-3 (C144402), XHP-4 (C144403) and 23 SXH-001T-P0.6 crimp terminals (C140573). The 10 nF
+capacitors for the motor terminals are in bom/lcsc-optional-motor-caps.csv.
+Substitutes for these parts must match the footprints: JST XH top-entry (B2B/B3B/B4B-XH-A, 2.5 mm pitch), 2.54 mm headers,
 a slide switch with 3 pins 2.5 mm apart (SS-12D00 type), and 6 x 6 mm through-hole buttons with legs
 6.5 x 4.5 mm apart. On the buttons, the legs 6.5 mm apart must be the ones joined inside: check with a meter.
 
 Every part in the schematic and board carries LCSC, MPN and Manufacturer fields (hidden), matching the order
-file; KiCad's own BOM export gives the same 47 lines. The 10 A fuse that goes in F1 is not a schematic part,
+file (with the five same-size LCSC-stocked equivalents listed below). The 10 A fuse that goes in F1 is not a schematic part,
 so it is only in the order file.
 
 JLCPCB assembly files (optional, top side, 130 SMD parts): manufacturing/jlcpcb-assembly/excavator-cpl.csv and
