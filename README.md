@@ -14,6 +14,14 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 > **Status:** designed, reviewed and ready to order, but **no board has been built yet** and the firmware has
 > only run on a simulated chip. Build the first one slowly (see [Bring-up](#bring-up)).
 
+**Revisions**
+
+- **Rev 0.2** (the files in this repo, not yet built): R2, the 2 mΩ current shunt, moved 0.8 mm right and 1.0 mm up. That gives it
+  2.2 mm to Q2 and 2.5 mm to R3/R4 (was 1.4 / 1.5 mm). JLCPCB's assembly check flagged R2 on rev 0.1 for "insufficient
+  spacing between components" and left it off. No circuit change.
+- **Rev 0.1** ([release v0.1.0](https://github.com/tedre191/excavator-elrs-controller/releases/tag/v0.1.0)): first
+  order. If you build it, check that R2 was fitted: the board gets no power without it. It can be hand-soldered.
+
 ## Features
 
 - **7 brushed DC motors**, TI DRV8876 drivers, about 3 A current limit each, per-motor current sensing and
