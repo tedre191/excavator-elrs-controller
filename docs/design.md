@@ -94,6 +94,8 @@ LCSC stock and single-unit prices seen on 2026-12-19. They change, so recheck wh
 | 10 uF 1206 | CL31A106KAHNNNE | C9807 | 1,188,910 | $0.04 |
 | 22 uF 1206 | CL31A226KPHNNNE | C5672 | 97,385 | $0.06 |
 | 100 nF 0805 | CL21B104KBCNNNC | C1711 | 1,209,400 | $0.01 |
+| 10 uF 25 V 0805 (C105-C705) | CL21A106KAYNNNE | C15850 | 1,588,620 | $0.02 |
+| 100 nF 0603 (C28) | CC0603KRX7R9BB104 | C14663 | 807,500 | $0.01 |
 | 1 uF 0805 | CL21B105KAFNNNE | C116352 | 293,250 | $0.02 |
 | 1.1 k 1 % 0805 (R101-R701) | FRC0805F1101TS | C2933286 | 318,000 | $0.01 |
 
@@ -113,7 +115,7 @@ Every part in the schematic and board carries LCSC, MPN and Manufacturer fields 
 file (with the five same-size LCSC-stocked equivalents listed below). The 10 A fuse that goes in F1 is not a schematic part,
 so it is only in the order file.
 
-JLCPCB assembly files (optional, top side, 130 SMD parts): manufacturing/jlcpcb-assembly/excavator-cpl.csv and
+JLCPCB assembly files (optional, top side, 131 SMD parts): manufacturing/jlcpcb-assembly/excavator-cpl.csv and
 excavator-bom-jlcpcb.csv. The assembly BOM uses five JLCPCB basic parts to avoid extended-part fees: 100 nF
 C49678, 22 uF 25 V C12891, ferrite C1017 (Sunlord GZ2012D601TF), 10 uF 50 V 1206 C13585 and 1 uF 50 V 0805
 C28323. Since rev 0.2 the schematic and board fields carry these same parts. LCSC itself does not stock C49678
@@ -121,17 +123,23 @@ or C1017, so the hand-build LCSC order keeps same-size equivalents: C1711, C5672
 The CPL rotations are corrected for JLCPCB's part models (checked against their placement preview on
 2026-12-20, full render rechecked part by part): Q3, Q4, U3 +180 degrees; U1, U2, U4, U5 and U101-U701 -90 degrees from KiCad's export. A fresh
 KiCad export needs the same corrections. Positions are KiCad's footprint origins, all on the package centres
-except Q1, Q2 (TO-252): their origin is 0.85 mm toward the tab from the package centre, so the CPL moves them
-0.85 mm toward the leads (Mid Y -62.05 instead of -61.2). JLCDFM confirmed this on 2026-12-21: placed at
--61.2, Q2's two leads landed off their pads entirely ("pin without pad").
+except Q1, Q2 (TO-252), which the CPL moves 1.6 mm toward the leads (Mid Y -62.8 instead of KiCad's -61.2).
+KiCad's origin is 0.85 mm toward the tab from the package centre. Rev 0.1 and 0.2 corrected only that (-62.05), but in
+JLCDFM's viewer (2026-12-22) the model still sat about 1 mm high, its tab 0.4 mm past the pad. At -61.2 Q2's
+leads missed their pads ("pin without pad"). -62.8 is close to centred in that viewer (-63.0 is exact) and still leaves
+about two thirds of each foot on its pad if JLCPCB places by the real package centre instead.
+AOS drawing PO-00009: 10.03 mm from tab to lead tips, feet 1.52 mm long.
+
+Since rev 0.3 the silkscreen shows no part numbers for U101-U701 or the small resistors and capacitors (R2 keeps its
+number). Look those up in KiCad.
 
 Silkscreen on the board is trimmed around vias and pads, and all silkscreen is at least 0.16 mm wide. So DRC
-reports 23 "footprint differs from library" warnings (connectors, electrolytics, test points, U2, U4, D4, SW3).
+reports 32 "footprint differs from library" warnings (connectors, electrolytics, test points, fiducials, U2, U4, D4, SW3).
 These are expected. Do not run "Update footprints from library" on those parts, or the trims are lost.
 No basic part fits the rest (checked 2026-12-20): 1.1 k 1 % 0805, 15 V zener, SMBJ15A, inductor, shunt, RGB LED,
 both MOSFETs, and all the chips.
 
-Gerbers for JLCPCB: manufacturing/excavator-gerbers-jlcpcb.zip (exported 2026-12-20 with kicad-cli: Protel
+Gerbers for JLCPCB: manufacturing/excavator-gerbers-jlcpcb.zip (exported 2026-12-22 with kicad-cli: Protel
 extensions, no X2, mask subtracted from silkscreen, separate PTH/NPTH Excellon drill files in mm). 4 layers,
 1.6 mm, 85.6 x 99.6 mm, smallest hole 0.30 mm, smallest track 0.20 mm. Re-export after any board change.
 
@@ -271,7 +279,10 @@ XT60 -> 10 A mini blade fuse -> Q1 (reverse polarity) -> Q2 (power switch) -> sh
 
 - Bulk: C1 470 uF, 35 V at the input, C27 220 uF, 35 V by the swing and track drivers, both through-hole
 - TVS: SMBJ15A (24.4 V clamp; the INA219 inputs must stay under 26 V)
-- Each driver: 0.1 uF plus 10 uF or more
+- Each driver: 10 uF 0805 at the VM pin (Cx05), plus 10 uF 1206 (Cx06) about 8 mm away. TI asks for 0.1 uF at
+  the pin plus bulk. Since rev 0.3 one 10 uF 0805 does the 0.1 uF's job in the same spot: about the same package
+  inductance, more capacitance. Ceramics lose capacitance under voltage, so count on a few uF each at 12.6 V
+- USB: 100 nF (C28, 0603) at pin 5 of the protection chip U5, with its own ground via
 - Size the main copper path for 14 A (all motors stalled)
 - Motor current limit about 3 A: 1.1 k IPROPI resistor, 3.3 V VREF
 
@@ -333,10 +344,12 @@ No crystal: CRSF uses the internal 16 MHz oscillator, USB uses HSI48 with clock 
 | J2 | USB-C, upright, programming | |
 | J3 | SWD, 2.54 mm header | 3V3, SWDIO, GND, SWCLK, NRST |
 | J4 | ELRS receiver, JST XH 4-pin | receiver RX, receiver TX, 5V, GND. Same order as the XR2 Nano pads, so the wires run straight |
-| J5 | Coupler servo, 2.54 mm header | signal, 5V, GND |
+| J5 | Coupler servo (bucket lock / quick attach), 2.54 mm header, marked COUPLER | signal, 5V, GND |
 | J6 | Work lights, JST XH 3-pin, 1 A at most | battery +, lights -, 5V |
 | J7 | Expansion, 2.54 mm header, 3.3 V levels | 3V3, PA3, PA4, PA5, PA6, GND |
 | TP1-TP4 | Test points | BATT, 5V, 3V3, GND |
+| TP5-TP10 | Signal test pads, 1 mm (rev 0.3) | FLT = MOT_nFAULT, SLP = MOT_nSLEEP, SDA, SCL, TX = CRSF_TX, RX = CRSF_RX (STM32 side) |
+| FID1-FID3 | Fiducials for assembly, 1 mm dot, 2 mm mask opening. On the board only, not in the schematic | |
 
 Lights: wire minus to pin 2, and plus to pin 1 (battery voltage) or pin 3 (5 V), never both.
 

@@ -4,7 +4,7 @@
 	(generator_version "10.0")
 	(uuid "c778eecc-fb8f-46c5-a4db-7bdc9af273c3")
 	(paper "A4")
-	(title_block (title "Excavator controller") (date "2026-12-19") (rev "0.1") (company "ELRS motor controller"))
+	(title_block (title "Excavator controller") (date "2026-12-22") (rev "0.3") (company "ELRS motor controller"))
 	(lib_symbols
 		(symbol "Connector_Generic:Conn_01x02"
 		(pin_names

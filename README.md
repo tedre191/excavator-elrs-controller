@@ -16,7 +16,19 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 
 **Revisions**
 
-- **Rev 0.2** (the files in this repo, not yet built): R2, the 2 mΩ current shunt, moved 0.8 mm right and 1.0 mm up. That gives it
+- **Rev 0.3** (the files in this repo, not yet built): small changes that make the board easier to assemble and debug.
+  No change to features, pins or firmware.
+  - Each motor driver now has 10 uF right at its power pin (C105 to C705, was 100 nF; the nearest 10 uF used to be about 8 mm away).
+  - C28, 100 nF, added at the USB protection chip U5.
+  - Test points for the shared motor fault and sleep lines (FLT, SLP), the I2C bus (SDA, SCL) and the receiver
+    link (RX, TX, named from the STM32's side).
+  - Three fiducials (alignment dots for the assembly machine).
+  - Cleaner silkscreen: part numbers of the motor drivers and small resistors and capacitors are gone (see the KiCad
+    files for those), and labels have more room. The servo header is now marked COUPLER (bucket lock / quick attach).
+    A few short traces tidied, no circuit change.
+  - Placement file: Q1 and Q2 moved 0.75 mm toward their leads. In JLCDFM's viewer they sat too high on their pads.
+  - Passed JLCDFM's board and assembly checks on 2026-12-22, apart from known flags that don't apply to this board.
+- **Rev 0.2** (never built): R2, the 2 mΩ current shunt, moved 0.8 mm right and 1.0 mm up. That gives it
   2.2 mm to Q2 and 2.5 mm to R3/R4 (was 1.4 / 1.5 mm). JLCPCB's assembly check flagged R2 on rev 0.1 for "insufficient
   spacing between components" and left it off. No circuit change.
   Footprints fixed after a [JLCDFM](https://jlcdfm.com/) assembly check, where the parts' metal ends missed their pads:
@@ -24,8 +36,8 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
   are 0.8 mm longer, and L1, D6 and FB1 have slightly larger pads. Schematic part numbers now match the JLCPCB
   assembly BOM. From JLCDFM's board check: the 14 paired power vias are 0.2 mm apart (was 0.1 mm), silkscreen is
   0.16 mm everywhere (was 0.12 mm), and silkscreen lines stop short of vias and pads.
-- **Rev 0.1** ([release v0.1.0](https://github.com/tedre191/excavator-elrs-controller/releases/tag/v0.1.0)): first
-  order. If you build it, check that R2 was fitted: the board gets no power without it. It can be hand-soldered.
+- **Rev 0.1** ([release v0.1.0](https://github.com/tedre191/excavator-elrs-controller/releases/tag/v0.1.0)): never
+  built. The order was cancelled because R2's pads didn't fit the part. Use rev 0.3 instead.
 
 ## Features
 
@@ -59,7 +71,7 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 2. **Parts, hand assembly:** upload `bom/lcsc-order-1-board.csv` to LCSC's BOM tool and set the multiplier
    to the number of boards. It has every part on the board, plus the cable side of the JST XH plugs
    (housings and crimp terminals; you need an XH crimp tool). Remove lines for anything you already have.
-3. **Or JLCPCB assembly** of the 130 top-side SMD parts: upload
+3. **Or JLCPCB assembly** of the 131 top-side SMD parts: upload
    `manufacturing/jlcpcb-assembly/excavator-bom-jlcpcb.csv` and `excavator-cpl.csv`. Rotations are already
    corrected for JLCPCB's part models. Turn on "Confirm Parts Placement" and check every pin-1 dot sits on
    the silkscreen triangle. You then only need the through-hole parts from LCSC:
@@ -78,6 +90,7 @@ Behavior, radio settings and tests are in [firmware/README.md](firmware/README.m
 
 1. Inspect for bridges, especially the motor drivers and the STM32.
 2. Motors unplugged. Power through the fuse and check the test points: BATT, 5 V, 3.3 V.
+   FLT should read about 3.3 V; low means a motor driver reports a fault.
 3. Flash the firmware. The RGB LED blinks blue while waiting for the receiver.
 4. Connect the receiver, bind, check telemetry on the radio.
 5. Connect one motor, check direction and the jam cut-off, then the rest.
