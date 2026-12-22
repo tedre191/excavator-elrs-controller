@@ -359,7 +359,7 @@ class Sim:
             else:
                 i = MOTORS.index(net[:-7])
                 ma = self.load_ma[i] if self.out[i] else 0
-            mv = ma * 1.1 + self.rnd.gauss(0, 4)                 # 1.1 V per amp
+            mv = ma * 1.2 + self.rnd.gauss(0, 4)                 # 1.2 V per amp
             r[0x40] = max(0, min(4095, int(mv / 3300 * 4096)))
             r[0] |= 4
             r[8] &= ~4

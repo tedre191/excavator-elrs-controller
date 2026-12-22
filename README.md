@@ -17,7 +17,7 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 **Revisions**
 
 - **Rev 0.3** (the files in this repo, not yet built): small changes that make the board easier to assemble and debug.
-  No change to features, pins or firmware.
+  No change to features or pins. The firmware's current scale changed to match R101 to R701.
   - Each motor driver now has 10 uF right at its power pin (C105 to C705, was 100 nF; the nearest 10 uF used to be about 8 mm away).
   - C28, 100 nF, added at the USB protection chip U5.
   - Test points for the shared motor fault and sleep lines (FLT, SLP), the I2C bus (SDA, SCL) and the receiver
@@ -26,6 +26,9 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
   - Cleaner silkscreen: part numbers of the motor drivers and small resistors and capacitors are gone (see the KiCad
     files for those), and labels have more room. The servo header is now marked COUPLER (bucket lock / quick attach).
     A few short traces tidied, no circuit change.
+  - Cheaper assembly parts: R101 to R701 are 1.2 k (was 1.1 k), so the motor current limit is 2.75 A (was 3 A). D1 and D2
+    are equivalent parts without JLCPCB's extended-part fee. U5 is an SRV05-4 (was USBLC6-2SC6), with two short traces
+    under it that carry the USB data lines. U3 is an XC6206 (was AP2127K).
   - Placement file: Q1 and Q2 moved 0.75 mm toward their leads. In JLCDFM's viewer they sat too high on their pads.
   - Passed JLCDFM's board and assembly checks on 2026-12-22, apart from known flags that don't apply to this board.
 - **Rev 0.2** (never built): R2, the 2 mΩ current shunt, moved 0.8 mm right and 1.0 mm up. That gives it
@@ -41,7 +44,7 @@ status lights and work lights. It replaces the separate ESCs and 8-channel recei
 
 ## Features
 
-- **7 brushed DC motors**, TI DRV8876 drivers, about 3 A current limit each, per-motor current sensing and
+- **7 brushed DC motors**, TI DRV8876 drivers, 2.75 A current limit each, per-motor current sensing and
   jam cut-off (bucket, stick, thumb, boom, swing, right track, left track)
 - **Boom** runs two actuators from one channel (two plugs on driver 4)
 - **Coupler servo**, 5 V

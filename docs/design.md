@@ -32,7 +32,8 @@ The board controls a [ProfessorBoots](https://professorboots.com) 3D printed exc
 | CH8 | Left track | Motor 7, J701 | LTRACK_* |
 
 Boom: two actuators wired in parallel on driver 4. Rated draw is at most 1.4 A for the
-pair. If both stalled at 2 A, the driver would hold the total to 3 A.
+pair. If both stalled at 2 A, the driver would hold the total to 2.75 A.
+Bench test, 2026-12-22, 12 V: both actuators stalled together drew at most 1.2 A.
 
 ## Linear actuators
 
@@ -56,7 +57,7 @@ JSX100-370 worm gear motor, 12 V, 65 RPM, 6 mm shaft. Seller figures: 0.2 A rate
 | MCU | STM32G431RBT6 (LQFP64) | Bench board: NUCLEO-G431RB |
 | Motor drivers | 7x DRV8876 | PH/EN mode: 1 PWM + 1 direction pin each. Underside thermal pad: needs hot air or a hotplate |
 | Battery sensing | INA219 (SOIC-8) + 2 mOhm, 1 %, 2 W shunt | I2C 0x40, PGA /2, Kelvin sense traces. Chosen over INA226 for easier soldering |
-| Logic supply | AP63205WU 5 V 2 A buck, then AP2127K-3.3 LDO (300 mA) | Also powers the receiver |
+| Logic supply | AP63205WU 5 V 2 A buck, then XC6206P332MR LDO (200 mA) | Also powers the receiver |
 | Servo supply | Shares the 5 V buck | Micro servo only; filter and bulk capacitor at its connector |
 | Programming | SWD header, optional USB-C | USB 5 V (VBUS) and the buck are diode-ORed into the 3.3 V LDO only |
 
@@ -70,11 +71,11 @@ LCSC stock and single-unit prices seen on 2026-12-19. They change, so recheck wh
 | U101-U701 | DRV8876PWPR | C575551 | 17,689 | $0.74 |
 | U1 | INA219AIDR | C138706 | 7,196 | $1.03 |
 | U2 | AP63205WU-7 | C2071056 | 18,311 | $0.47 |
-| U3 | AP2127K-3.3TRG1 | C156285 | 81,730 | $0.11 |
-| U5 | USBLC6-2SC6 (ST) | C7519 | 36,285 | $0.16 |
+| U3 | XC6206P332MR-G (Torex) | C5446 | 960,225 | $0.13 |
+| U5 | SRV05-4 (hand build: USBLC6-2SC6, C7519) | C7420376 | 488,676 | $0.08 |
 | Q1, Q2 | AOD403 (AOS) | C28969 | 26,737 | $0.46 |
-| D1 | BZT52C15 | C173427 | 135,850 | $0.02 |
-| D2 | SMBJ15A (Littelfuse) | C83846 | 30,450 | $0.13 |
+| D1 | BZT52B15 (hand build: BZT52C15, C173427) | C22395570 | 99,982 | $0.02 |
+| D2 | SMBJ15A, hongjiacheng (hand build: Littelfuse, C83846) | C19077569 | 37,041 | $0.05 |
 | D3, D4, D9 | SS14 | C2480 | 2,226,950 | $0.02 |
 | L1 | CKNR6045Z-4R7MC, 4.7 uH, 3.6 A | C55096172 | 22,060 | $0.05 |
 | R2 | 2 mOhm 1 % 2 W 2512, WSL25122L000FEA18 | C844691 | 28,598 | $0.18 |
@@ -97,7 +98,7 @@ LCSC stock and single-unit prices seen on 2026-12-19. They change, so recheck wh
 | 10 uF 25 V 0805 (C105-C705) | CL21A106KAYNNNE | C15850 | 1,588,620 | $0.02 |
 | 100 nF 0603 (C28) | CC0603KRX7R9BB104 | C14663 | 807,500 | $0.01 |
 | 1 uF 0805 | CL21B105KAFNNNE | C116352 | 293,250 | $0.02 |
-| 1.1 k 1 % 0805 (R101-R701) | FRC0805F1101TS | C2933286 | 318,000 | $0.01 |
+| 1.2 k 1 % 0805 (R101-R701) | 0805W8F1201T5E | C17379 | 1,103,648 | $0.01 |
 
 All parts picked on 2026-12-20; the full list with codes is in bom/lcsc-order-1-board.csv, quantities for
 one board (upload it on LCSC's BOM tool and set the multiplier to the number of boards). It is generated from the board, so every part is covered. Also added then: SW1, SW2 Omron
@@ -136,8 +137,10 @@ number). Look those up in KiCad.
 Silkscreen on the board is trimmed around vias and pads, and all silkscreen is at least 0.16 mm wide. So DRC
 reports 32 "footprint differs from library" warnings (connectors, electrolytics, test points, fiducials, U2, U4, D4, SW3).
 These are expected. Do not run "Update footprints from library" on those parts, or the trims are lost.
-No basic part fits the rest (checked 2026-12-20): 1.1 k 1 % 0805, 15 V zener, SMBJ15A, inductor, shunt, RGB LED,
-both MOSFETs, and all the chips.
+On 2026-12-22 five more parts moved off JLCPCB's extended-part fee: R101-R701 to a basic 1.2 k (was 1.1 k), U3 to a basic XC6206P332MR
+(was AP2127K-3.3), and D1, D2 and U5 to "promotional extended" parts, which carry no fee. No fee-free part fits the rest: inductor, shunt, RGB LED,
+Q1/Q2 and U2, plus the main chips. U5 is now an SRV05-4 (was USBLC6-2SC6). It does not join pins 1-6 and 3-4 inside,
+so two short traces under the chip do that. Either chip works on this board; the hand-build list keeps the USBLC6-2SC6.
 
 Gerbers for JLCPCB: manufacturing/excavator-gerbers-jlcpcb.zip (exported 2026-12-22 with kicad-cli: Protel
 extensions, no X2, mask subtracted from silkscreen, separate PTH/NPTH Excellon drill files in mm). 4 layers,
@@ -284,13 +287,15 @@ XT60 -> 10 A mini blade fuse -> Q1 (reverse polarity) -> Q2 (power switch) -> sh
   inductance, more capacitance. Ceramics lose capacitance under voltage, so count on a few uF each at 12.6 V
 - USB: 100 nF (C28, 0603) at pin 5 of the protection chip U5, with its own ground via
 - Size the main copper path for 14 A (all motors stalled)
-- Motor current limit about 3 A: 1.1 k IPROPI resistor, 3.3 V VREF
+- 3.3 V load is about 20 mA, or 70 mA with 50 mA on the expansion header (estimates). U3 is rated 200 mA, but SOT-23 may
+  only lose 250 mW, so keep the total under about 150 mA. Its input limit is 6 V (7 V absolute): 5 V sources only
+- Motor current limit 2.75 A: 1.2 k IPROPI resistor, 3.3 V VREF
 
 ## Motor channel
 
 - PMODE to GND (PH/EN mode): PWM = speed, DIR = direction, PWM low = brake
 - IMODE to GND: fixed off-time current limit, automatic retry after overcurrent
-- ISENSE: 1.1 V per amp, through 1 k + 10 nF to the ADC
+- ISENSE: 1.2 V per amp, through 1 k + 10 nF to the ADC
 - Motor connector: JST XH 2-pin
 - Part numbering follows the motor: U101, C101... for motor 1, U201... for motor 2
 - Project symbol and footprint (TI PWP0016A) are in hardware/lib

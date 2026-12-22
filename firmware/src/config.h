@@ -38,7 +38,7 @@ typedef enum {
 #define RAMP_MS  100
 
 /* A motor that draws more than its limit for JAM_TIME_MS is stopped. MEASURE.
-   Keep the limits below 3000 mA: the drivers stop there and higher currents cannot be measured. */
+   Keep the limits below 2750 mA: the drivers stop there and higher currents cannot be measured. */
 #define JAM_TIME_MS              500
 #define JAM_LIMIT_MA_BUCKET      1500
 #define JAM_LIMIT_MA_STICK       1500

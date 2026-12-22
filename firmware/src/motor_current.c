@@ -5,7 +5,7 @@
 #include "stm32g431xx.h"
 
 #define ADC_FULL_SCALE     4095u   /* reading at 3.3 V */
-#define MA_AT_FULL_SCALE   3000u   /* the drivers give 1.1 V per amp */
+#define MA_AT_FULL_SCALE   2750u   /* the drivers give 1.2 V per amp */
 #define MAX_WAIT_PASSES    20000u  /* several milliseconds, far longer than the ADC needs */
 
 /* ADC input of each ISENSE pin, from the ST datasheet DS12589, table 12 */
